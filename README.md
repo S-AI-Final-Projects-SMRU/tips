@@ -485,6 +485,65 @@ git fetch origin master:refs/remotes/origin/mymaster
 ```sh
 git request-pull v1.0 https://git.ko.xz/project master:for-linus
 ```
+**Alternatives:**
+```sh
+# Reproducible start-to-finish example (temporary repo + bare file:// remote)
+TMP_DIR=$(mktemp -d)
+git init --bare "$TMP_DIR/remote.git"
+git init -b main "$TMP_DIR/repo"
+cd "$TMP_DIR/repo"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+# Commit A: create notes.txt
+printf 'alpha\n' > notes.txt
+git add notes.txt
+git commit -m "A: add notes.txt"
+
+# Commit B: append to notes.txt and create branch topic at B
+printf 'beta\n' >> notes.txt
+git add notes.txt
+git commit -m "B: append beta to notes.txt"
+git branch topic
+
+# Commit C: add todo.txt on main
+printf 'one\n' > todo.txt
+git add todo.txt
+git commit -m "C: add todo.txt"
+
+# Push main and topic to the local bare remote and capture dynamic object IDs
+git remote add origin "file://$TMP_DIR/remote.git"
+git push -u origin main topic
+COMMIT_B=$(git rev-parse topic)
+COMMIT_C=$(git rev-parse main)
+
+# Generate the pull request summary for changes since topic (B) up to main (C)
+git request-pull topic "file://$TMP_DIR/remote.git" main
+
+# Expected git status:
+# On branch main
+# Your branch is up to date with 'origin/main'.
+# nothing to commit, working tree clean
+#
+# Expected git log --oneline --decorate:
+# <COMMIT_C> (HEAD -> main, origin/main) C: add todo.txt
+# <COMMIT_B> (origin/topic, topic) B: append beta to notes.txt
+# <COMMIT_A> A: add notes.txt
+#
+# Expected git request-pull output:
+# The following changes since commit <COMMIT_B>:
+#   B: append beta to notes.txt (...)
+# are available in the Git repository at:
+#   file://<TMP_DIR>/remote.git main
+# for you to fetch changes up to <COMMIT_C>:
+#   C: add todo.txt (...)
+# ----------------------------------------------------------------
+# Course Student (1):
+#       C: add todo.txt
+#  todo.txt | 1 +
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 todo.txt
+```
 
 ### Show git status short
 ```sh
