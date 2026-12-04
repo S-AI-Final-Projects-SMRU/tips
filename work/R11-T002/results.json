@@ -1,0 +1,99 @@
+{
+  "task": "R11-T002",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "branch": "main",
+    "topic_branch_at": "B",
+    "author": "Course Student <student@example.invalid>",
+    "commits": [
+      {
+        "id": "A",
+        "file": "notes.txt",
+        "content": "alpha\\n"
+      },
+      {
+        "id": "B",
+        "file": "notes.txt",
+        "append": "beta\\n"
+      },
+      {
+        "id": "C",
+        "file": "todo.txt",
+        "content": "one\\n"
+      }
+    ],
+    "command": "git archive main --format=zip --output=main.zip"
+  },
+  "expected": {
+    "refs_unchanged": true,
+    "ancestry_unchanged": true,
+    "index_unchanged": true,
+    "before_status_short": "",
+    "after_status_short": "?? main.zip\n",
+    "archive_entries": [
+      "notes.txt",
+      "todo.txt"
+    ]
+  },
+  "actual": {
+    "archive_check": {
+      "before": {
+        "head": "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6",
+        "head_symref": "refs/heads/main",
+        "main": "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6",
+        "topic": "e841b00c6528c165e6d49a7264bc25d9e84a6b7f",
+        "show_ref": [
+          "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6 refs/heads/main",
+          "e841b00c6528c165e6d49a7264bc25d9e84a6b7f refs/heads/topic"
+        ],
+        "ancestry": [
+          "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6 e841b00c6528c165e6d49a7264bc25d9e84a6b7f",
+          "e841b00c6528c165e6d49a7264bc25d9e84a6b7f 0c0f742862cfc6bd90c0d24cafdaba0da3a3ca1f",
+          "0c0f742862cfc6bd90c0d24cafdaba0da3a3ca1f"
+        ],
+        "index_stage": [
+          "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
+          "100644 5626abf0f72e58d7a153368ba57db4c673c0e171 0\ttodo.txt"
+        ],
+        "status_short": "",
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n"
+      },
+      "after": {
+        "head": "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6",
+        "head_symref": "refs/heads/main",
+        "main": "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6",
+        "topic": "e841b00c6528c165e6d49a7264bc25d9e84a6b7f",
+        "show_ref": [
+          "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6 refs/heads/main",
+          "e841b00c6528c165e6d49a7264bc25d9e84a6b7f refs/heads/topic"
+        ],
+        "ancestry": [
+          "1b53f72bc8e7cb60f55cad8fb535ec5532933ab6 e841b00c6528c165e6d49a7264bc25d9e84a6b7f",
+          "e841b00c6528c165e6d49a7264bc25d9e84a6b7f 0c0f742862cfc6bd90c0d24cafdaba0da3a3ca1f",
+          "0c0f742862cfc6bd90c0d24cafdaba0da3a3ca1f"
+        ],
+        "index_stage": [
+          "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
+          "100644 5626abf0f72e58d7a153368ba57db4c673c0e171 0\ttodo.txt"
+        ],
+        "status_short": "?? main.zip\n",
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n"
+      },
+      "archive_entries": [
+        "notes.txt",
+        "todo.txt"
+      ]
+    },
+    "docs_check": {
+      "tips_count": 200,
+      "tip_title": "Archive the `master` branch",
+      "readme_fence_count": 516
+    }
+  },
+  "status": "PASS"
+}
