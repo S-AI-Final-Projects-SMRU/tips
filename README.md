@@ -613,6 +613,48 @@ git branch -m [<old-branch-name>] <new-branch-name>
 ```sh
 git archive master --format=zip --output=master.zip
 ```
+**Alternatives:**
+```sh
+# Reproducible state-transition example (using branch main)
+TMP_DIR=$(mktemp -d)
+git init -b main "$TMP_DIR/repo"
+cd "$TMP_DIR/repo"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+printf 'alpha\n' > notes.txt
+git add notes.txt && git commit -m "A: add notes.txt"
+printf 'beta\n' >> notes.txt
+git add notes.txt && git commit -m "B: append beta to notes.txt"
+git branch topic
+printf 'one\n' > todo.txt
+git add todo.txt && git commit -m "C: add todo.txt"
+
+# Capture object IDs dynamically before archiving
+COMMIT_B=$(git rev-parse topic)
+COMMIT_C=$(git rev-parse main)
+
+# BEFORE git archive:
+#   Commit ancestry : A <- B <- C
+#   Branch refs     : topic -> <COMMIT_B>, main -> <COMMIT_C>
+#   HEAD            : refs/heads/main -> <COMMIT_C>
+#   Index (staged)  : notes.txt, todo.txt (clean)
+#   Working tree    : notes.txt, todo.txt (git status --short => empty)
+
+git archive main --format=zip --output=main.zip
+
+# AFTER git archive main --format=zip --output=main.zip:
+#   Commit ancestry : UNCHANGED (A <- B <- C)
+#   Branch refs     : UNCHANGED (topic -> <COMMIT_B>, main -> <COMMIT_C>)
+#   HEAD            : UNCHANGED (refs/heads/main -> <COMMIT_C>)
+#   Index (staged)  : UNCHANGED (notes.txt, todo.txt; same blob hashes)
+#   Working tree    : notes.txt, todo.txt (unchanged) + main.zip (untracked archive)
+#
+# Confirm with:
+#   git rev-parse HEAD main topic   # identical to before
+#   git ls-files --stage            # identical to before
+#   git status --short              # ?? main.zip
+```
 
 ### Delete local branches that has been squash and merged in the remote.
 ```sh
