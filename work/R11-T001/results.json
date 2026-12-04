@@ -1,0 +1,95 @@
+{
+  "task": "R11-T001",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "branch": "main",
+    "topic_branch_at": "B",
+    "author": "Course Student <student@example.invalid>",
+    "commits": [
+      {
+        "id": "A",
+        "file": "notes.txt",
+        "content": "alpha\\n"
+      },
+      {
+        "id": "B",
+        "file": "notes.txt",
+        "append": "beta\\n"
+      },
+      {
+        "id": "C",
+        "file": "todo.txt",
+        "content": "one\\n"
+      }
+    ],
+    "remote_type": "local bare repository via file:// URL"
+  },
+  "expected": {
+    "files": {
+      "notes.txt": "alpha\nbeta\n",
+      "todo.txt": "one\n"
+    },
+    "head_branch": "main",
+    "working_tree_clean": true,
+    "request_pull_summary_author": "Course Student (1):",
+    "request_pull_summary_commit": "C: add todo.txt",
+    "request_pull_diffstat": "todo.txt | 1 +"
+  },
+  "actual": {
+    "run_1": {
+      "files": {
+        "notes.txt": "alpha\nbeta\n",
+        "todo.txt": "one\n"
+      },
+      "head_branch": "main",
+      "status_porcelain": "",
+      "commits": {
+        "A": "c874a8778e007af4b7cfca45721f6e683ccd8567",
+        "B": "eb8b5374c8050fe0aeadb0fae47be1e41604a546",
+        "C": "b043530e97d1b3bc127bf758ba168e4ca9ed5163"
+      },
+      "index_stage": [
+        "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
+        "100644 5626abf0f72e58d7a153368ba57db4c673c0e171 0\ttodo.txt"
+      ],
+      "log_oneline": [
+        "b043530 (HEAD -> main, origin/main) C: add todo.txt",
+        "eb8b537 (origin/topic, topic) B: append beta to notes.txt",
+        "c874a87 A: add notes.txt"
+      ],
+      "request_pull_output": "The following changes since commit eb8b5374c8050fe0aeadb0fae47be1e41604a546:\n\n  B: append beta to notes.txt (2026-12-03 12:25:27 +0530)\n\nare available in the Git repository at:\n\n  file:///var/folders/3q/hf8yrs411c580lh5z2jvgdf40000gn/T/tmp_dbr486c/remote.git main\n\nfor you to fetch changes up to b043530e97d1b3bc127bf758ba168e4ca9ed5163:\n\n  C: add todo.txt (2026-12-03 12:25:27 +0530)\n\n----------------------------------------------------------------\nCourse Student (1):\n      C: add todo.txt\n\n todo.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 todo.txt\n"
+    },
+    "run_2": {
+      "files": {
+        "notes.txt": "alpha\nbeta\n",
+        "todo.txt": "one\n"
+      },
+      "head_branch": "main",
+      "status_porcelain": "",
+      "commits": {
+        "A": "c874a8778e007af4b7cfca45721f6e683ccd8567",
+        "B": "eb8b5374c8050fe0aeadb0fae47be1e41604a546",
+        "C": "1859f9ec452dbdf98782628a8f370d2bb9671ec7"
+      },
+      "index_stage": [
+        "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
+        "100644 5626abf0f72e58d7a153368ba57db4c673c0e171 0\ttodo.txt"
+      ],
+      "log_oneline": [
+        "1859f9e (HEAD -> main, origin/main) C: add todo.txt",
+        "eb8b537 (origin/topic, topic) B: append beta to notes.txt",
+        "c874a87 A: add notes.txt"
+      ],
+      "request_pull_output": "The following changes since commit eb8b5374c8050fe0aeadb0fae47be1e41604a546:\n\n  B: append beta to notes.txt (2026-12-03 12:25:27 +0530)\n\nare available in the Git repository at:\n\n  file:///var/folders/3q/hf8yrs411c580lh5z2jvgdf40000gn/T/tmpa9fnhg4w/remote.git main\n\nfor you to fetch changes up to 1859f9ec452dbdf98782628a8f370d2bb9671ec7:\n\n  C: add todo.txt (2026-12-03 12:25:28 +0530)\n\n----------------------------------------------------------------\nCourse Student (1):\n      C: add todo.txt\n\n todo.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 todo.txt\n"
+    },
+    "docs_check": {
+      "tips_count": 200,
+      "tip_title": "Generates a summary of pending changes",
+      "readme_fence_count": 516
+    }
+  },
+  "status": "PASS"
+}
