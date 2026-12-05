@@ -632,6 +632,9 @@
     {
         "title": "Prune all unreachable objects from the object database.",
         "tip": "git gc --prune=now --aggressive",
+        "alternatives": [
+            "# Reproducible mistake & recovery example for git gc --prune=now --aggressive\nTMP_DIR=$(mktemp -d)\ngit init -b main \"$TMP_DIR/repo\"\ncd \"$TMP_DIR/repo\"\ngit config user.name \"Course Student\"\ngit config user.email \"student@example.invalid\"\n\nprintf 'alpha\\n' > notes.txt\ngit add notes.txt && git commit -m \"A: add notes.txt\"\nprintf 'beta\\n' >> notes.txt\ngit add notes.txt && git commit -m \"B: append beta to notes.txt\"\ngit branch topic\nprintf 'one\\n' > todo.txt\ngit add todo.txt && git commit -m \"C: add todo.txt\"\n\n# Save expected commit & tree IDs dynamically before the mistake\nCOMMIT_C=$(git rev-parse main)\nTREE_C=$(git rev-parse 'main^{tree}')\n\n# 1. Reversible mistake: reset main back to topic (B), then run git gc --prune=now --aggressive\ngit reset --hard topic\ngit gc --prune=now --aggressive\n\n# 2. Recover via reflog (git gc preserves objects still referenced by reflog)\ngit reflog -n 3 --oneline main\ngit reset --hard 'main@{1}'\ntest \"$(git rev-parse 'main^{tree}')\" = \"$TREE_C\" && echo \"Recovered tree matches $TREE_C\"\n\n# What CANNOT be recovered by reflog/fsck:\n# - Uncommitted working-tree edits or untracked files (never in Git objects)\n# - Dangling objects pruned after reflog expiration:\n#   git reflog expire --expire=now --all && git gc --prune=now --aggressive\n#   (after this, commit C is permanently deleted unless pushed to a remote)"
+        ],
         "category": "Miscellaneous"
     },
     {
