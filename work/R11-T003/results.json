@@ -1,0 +1,60 @@
+{
+  "task": "R11-T003",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "branch": "main",
+    "topic_branch_at": "B",
+    "author": "Course Student <student@example.invalid>",
+    "commits": [
+      {
+        "id": "A",
+        "file": "notes.txt",
+        "content": "alpha\\n"
+      },
+      {
+        "id": "B",
+        "file": "notes.txt",
+        "append": "beta\\n"
+      },
+      {
+        "id": "C",
+        "file": "todo.txt",
+        "content": "one\\n"
+      }
+    ],
+    "command": "git gc --prune=now --aggressive"
+  },
+  "expected": {
+    "recovered_commit_matches_saved": true,
+    "recovered_tree_matches_saved": true,
+    "pruned_after_reflog_expire": true
+  },
+  "actual": {
+    "recovery_check": {
+      "saved_commit_c": "287cf38b5c24d3ec93f2ff4cd711b602109261ad",
+      "saved_tree_c": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "after_mistake_main": "b2b9c36d2862518a9123d5bb9d2ee9d144497157",
+      "reflog_entries": [
+        "b2b9c36 main@{0}: reset: moving to topic",
+        "287cf38 main@{1}: commit: C: add todo.txt",
+        "b2b9c36 main@{2}: commit: B: append beta to notes.txt"
+      ],
+      "recovered_commit": "287cf38b5c24d3ec93f2ff4cd711b602109261ad",
+      "recovered_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "recovered_files": {
+        "notes.txt": "alpha\nbeta\n",
+        "todo_txt_recovered_before_expire": true
+      },
+      "pruned_after_reflog_expire_returncode": 128
+    },
+    "docs_check": {
+      "tips_count": 200,
+      "tip_title": "Prune all unreachable objects from the object database.",
+      "readme_fence_count": 516
+    }
+  },
+  "status": "PASS"
+}
