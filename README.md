@@ -445,6 +445,39 @@ git for-each-ref --sort=-committerdate --format='%(refname:short)' refs/heads/
 ```sh
 git clone https://github.com/user/repo.git --depth 1
 ```
+**Alternatives:**
+```sh
+# Branch & remote behavior when current branch is topic (B) and remote default branch is main (C)
+TMP_DIR=$(mktemp -d)
+git init --bare -b main "$TMP_DIR/remote.git"
+git init -b main "$TMP_DIR/src"
+cd "$TMP_DIR/src"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+printf 'alpha\n' > notes.txt
+git add notes.txt && git commit -m "A: add notes.txt"
+printf 'beta\n' >> notes.txt
+git add notes.txt && git commit -m "B: append beta to notes.txt"
+git branch topic
+printf 'one\n' > todo.txt
+git add todo.txt && git commit -m "C: add todo.txt"
+
+git remote add origin "file://$TMP_DIR/remote.git"
+git push -u origin main topic
+git checkout topic   # current branch in src is topic (B), while remote HEAD is main (C)
+COMMIT_C=$(git rev-parse main)
+
+# Shallow clone via file:// URL (honors --depth 1 and implies --single-branch)
+git clone "file://$TMP_DIR/remote.git" --depth 1 "$TMP_DIR/shallow"
+
+# Behavior in shallow clone:
+# - Checks out the remote default branch (main -> <COMMIT_C>), NOT topic
+# - git -C "$TMP_DIR/shallow" rev-parse --is-shallow-repository  => true
+# - git -C "$TMP_DIR/shallow" rev-list --count HEAD              => 1
+# - git -C "$TMP_DIR/shallow" show-ref                           => only main, origin/HEAD, origin/main (no topic)
+# - Source repo (HEAD=topic) and remote.git refs remain unchanged
+```
 
 ### Force push to Remote Repository
 ```sh

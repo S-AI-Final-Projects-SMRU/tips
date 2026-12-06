@@ -734,6 +734,9 @@
     {
         "title": "Clone a shallow copy of a repository",
         "tip": "git clone https://github.com/user/repo.git --depth 1",
+        "alternatives": [
+            "# Branch & remote behavior when current branch is topic (B) and remote default branch is main (C)\nTMP_DIR=$(mktemp -d)\ngit init --bare -b main \"$TMP_DIR/remote.git\"\ngit init -b main \"$TMP_DIR/src\"\ncd \"$TMP_DIR/src\"\ngit config user.name \"Course Student\"\ngit config user.email \"student@example.invalid\"\n\nprintf 'alpha\\n' > notes.txt\ngit add notes.txt && git commit -m \"A: add notes.txt\"\nprintf 'beta\\n' >> notes.txt\ngit add notes.txt && git commit -m \"B: append beta to notes.txt\"\ngit branch topic\nprintf 'one\\n' > todo.txt\ngit add todo.txt && git commit -m \"C: add todo.txt\"\n\ngit remote add origin \"file://$TMP_DIR/remote.git\"\ngit push -u origin main topic\ngit checkout topic   # current branch in src is topic (B), while remote HEAD is main (C)\nCOMMIT_C=$(git rev-parse main)\n\n# Shallow clone via file:// URL (honors --depth 1 and implies --single-branch)\ngit clone \"file://$TMP_DIR/remote.git\" --depth 1 \"$TMP_DIR/shallow\"\n\n# Behavior in shallow clone:\n# - Checks out the remote default branch (main -> <COMMIT_C>), NOT topic\n# - git -C \"$TMP_DIR/shallow\" rev-parse --is-shallow-repository  => true\n# - git -C \"$TMP_DIR/shallow\" rev-list --count HEAD              => 1\n# - git -C \"$TMP_DIR/shallow\" show-ref                           => only main, origin/HEAD, origin/main (no topic)\n# - Source repo (HEAD=topic) and remote.git refs remain unchanged"
+        ],
         "category": "Basic Operations"
     },
     {
