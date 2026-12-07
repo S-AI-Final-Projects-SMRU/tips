@@ -1,0 +1,41 @@
+{
+  "task": "R11-T005",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "branch": "main",
+    "topic_branch_at": "B",
+    "author": "Course Student <student@example.invalid>",
+    "spaced_directory": "sample data",
+    "spaced_file": "sample data/release notes.txt",
+    "command": "git ls-remote -- \"file://<TMP_DIR>/sample data/remote.git\" \"refs/heads/*\""
+  },
+  "expected": {
+    "ls_remote_refs": [
+      "refs/heads/main",
+      "refs/heads/topic"
+    ],
+    "spaced_file_tracked": true,
+    "unquoted_space_fails": true
+  },
+  "actual": {
+    "paths_check": {
+      "commit_b": "0cc105455358e8acfed3c8d74d0063f141dd245f",
+      "commit_c": "301c4fc615b4f22a1d7d47a2c234ecb3b9223966",
+      "ls_remote_lines": [
+        "301c4fc615b4f22a1d7d47a2c234ecb3b9223966\trefs/heads/main",
+        "0cc105455358e8acfed3c8d74d0063f141dd245f\trefs/heads/topic"
+      ],
+      "spaced_file_log": "301c4fc C: add todo.txt and release notes",
+      "unquoted_shell_returncode": 128
+    },
+    "docs_check": {
+      "tips_count": 200,
+      "tip_title": "List references in a remote repository",
+      "readme_fence_count": 516
+    }
+  },
+  "status": "PASS"
+}

@@ -1259,6 +1259,45 @@ git remote -v
 ```sh
 git ls-remote git://git.kernel.org/pub/scm/git/git.git
 ```
+**Alternatives:**
+```sh
+# Paths with spaces, quoting, and -- disambiguation
+TMP_DIR=$(mktemp -d)
+mkdir -p "$TMP_DIR/sample data"
+git init --bare -b main "$TMP_DIR/sample data/remote.git"
+git init -b main "$TMP_DIR/repo"
+cd "$TMP_DIR/repo"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+printf 'alpha\n' > notes.txt
+git add notes.txt && git commit -m "A: add notes.txt"
+printf 'beta\n' >> notes.txt
+git add notes.txt && git commit -m "B: append beta to notes.txt"
+git branch topic
+
+mkdir -p "sample data"
+printf 'one\n' > todo.txt
+printf 'v1\n' > "sample data/release notes.txt"
+# Quote paths with spaces and use -- to separate options from pathspecs
+git add -- todo.txt "sample data/release notes.txt"
+git commit -m "C: add todo.txt and release notes"
+
+# Quote the file:// URL so spaces in "sample data" are not split into ref patterns
+git remote add origin "file://$TMP_DIR/sample data/remote.git"
+git push -u origin main topic
+COMMIT_B=$(git rev-parse topic)
+COMMIT_C=$(git rev-parse main)
+
+# Use -- before positional repository/ref arguments to prevent option ambiguity
+git ls-remote -- "file://$TMP_DIR/sample data/remote.git" "refs/heads/*"
+# Expected output:
+# <COMMIT_C>	refs/heads/main
+# <COMMIT_B>	refs/heads/topic
+
+# Use -- to resolve filename vs. revision ambiguity when inspecting the file:
+git log --oneline -- "sample data/release notes.txt"
+```
 
 ### Refresh the list of remote branches
 ```sh

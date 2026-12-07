@@ -895,6 +895,9 @@
     {
         "title": "List references in a remote repository",
         "tip": "git ls-remote git://git.kernel.org/pub/scm/git/git.git",
+        "alternatives": [
+            "# Paths with spaces, quoting, and -- disambiguation\nTMP_DIR=$(mktemp -d)\nmkdir -p \"$TMP_DIR/sample data\"\ngit init --bare -b main \"$TMP_DIR/sample data/remote.git\"\ngit init -b main \"$TMP_DIR/repo\"\ncd \"$TMP_DIR/repo\"\ngit config user.name \"Course Student\"\ngit config user.email \"student@example.invalid\"\n\nprintf 'alpha\\n' > notes.txt\ngit add notes.txt && git commit -m \"A: add notes.txt\"\nprintf 'beta\\n' >> notes.txt\ngit add notes.txt && git commit -m \"B: append beta to notes.txt\"\ngit branch topic\n\nmkdir -p \"sample data\"\nprintf 'one\\n' > todo.txt\nprintf 'v1\\n' > \"sample data/release notes.txt\"\n# Quote paths with spaces and use -- to separate options from pathspecs\ngit add -- todo.txt \"sample data/release notes.txt\"\ngit commit -m \"C: add todo.txt and release notes\"\n\n# Quote the file:// URL so spaces in \"sample data\" are not split into ref patterns\ngit remote add origin \"file://$TMP_DIR/sample data/remote.git\"\ngit push -u origin main topic\nCOMMIT_B=$(git rev-parse topic)\nCOMMIT_C=$(git rev-parse main)\n\n# Use -- before positional repository/ref arguments to prevent option ambiguity\ngit ls-remote -- \"file://$TMP_DIR/sample data/remote.git\" \"refs/heads/*\"\n# Expected output:\n# <COMMIT_C>\trefs/heads/main\n# <COMMIT_B>\trefs/heads/topic\n\n# Use -- to resolve filename vs. revision ambiguity when inspecting the file:\ngit log --oneline -- \"sample data/release notes.txt\""
+        ],
         "category": "Remotes"
     },
     {
