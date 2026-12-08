@@ -953,6 +953,35 @@ git diff --color-words
 ```sh
 git diff --word-diff=color
 ```
+```sh
+# Compare --color-words (--word-diff=color) vs --word-diff=plain on equivalent fixtures
+TMP_DIR=$(mktemp -d)
+git init -b main "$TMP_DIR/repo"
+cd "$TMP_DIR/repo"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+printf 'alpha\n' > notes.txt
+git add notes.txt && git commit -m "A: add notes.txt"
+printf 'beta\n' >> notes.txt
+git add notes.txt && git commit -m "B: append beta to notes.txt"
+git branch topic
+printf 'one\n' > todo.txt
+git add todo.txt && git commit -m "C: add todo.txt"
+
+# Uncommitted word-level edit in working tree
+printf 'alpha\nbeta gamma\n' > notes.txt
+
+# 1) --color-words / --word-diff=color: uses ANSI color codes only (no {+ +} / [- -] markers)
+git diff --color-words --color=always
+# Output shows: beta \x1b[32mgamma\x1b[m (no delimiters; indistinguishable if piped without color)
+
+# 2) --word-diff=plain: wraps changes in explicit [- -] / {+ +} delimiters (safe for pipes/logs)
+git diff --word-diff=plain
+# Output shows: beta {+gamma+}
+
+# Both are read-only: HEAD, refs (main, topic), index, and status ( M notes.txt) stay identical
+```
 
 ## Merging and Rebasing
 
