@@ -597,6 +597,9 @@
     {
         "title": "List ignored files.",
         "tip": "git check-ignore *",
+        "alternatives": [
+            "# Run the automated guide check\npython3 tests/guides/test_list_ignored_files.py"
+        ],
         "category": "Miscellaneous"
     },
     {

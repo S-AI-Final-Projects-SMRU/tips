@@ -1,0 +1,72 @@
+{
+  "task": "R11-T008",
+  "guide": "List ignored files.",
+  "command_anchor": "git check-ignore *",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "branch": "main",
+    "topic_branch_at": "B",
+    "author": "Course Student <student@example.invalid>",
+    "commits": {
+      "A": "notes.txt = 'alpha\\n'",
+      "B": "notes.txt += 'beta\\n' (topic)",
+      "C": "todo.txt = 'one\\n'"
+    },
+    "gitignore": [
+      "*.log",
+      "build/"
+    ],
+    "working_tree_extras": [
+      "debug.log",
+      "build/output.txt",
+      "scratch.tmp"
+    ]
+  },
+  "expected": {
+    "guide_test_exit_code": 0,
+    "omit_decisive_exit_nonzero": true,
+    "ignored_entries": [
+      "build",
+      "debug.log"
+    ],
+    "ls_ignored_entries": [
+      "build/output.txt",
+      "debug.log"
+    ],
+    "temp_dir_cleaned": true
+  },
+  "actual": {
+    "subprocess_check": {
+      "guide_test_returncode": 0,
+      "guide_test_stdout": "Guide test 'List ignored files.' passed.",
+      "omit_decisive_returncode": 1,
+      "omit_decisive_stderr": "Guide test failed: Expected git check-ignore * to exit 0, got None"
+    },
+    "guide_state": {
+      "commits": {
+        "commit_a": "74bea2ad411e4f4bf582c87097b6cd2ec72748fe",
+        "commit_b": "fe7154887136c0e908fa9205abbc8bca2eda87f3",
+        "commit_c": "a9cc6bd61a2f825f0aee45701719b36eee6216ea"
+      },
+      "check_ignore_returncode": 0,
+      "ignored_entries": [
+        "build",
+        "debug.log"
+      ],
+      "ls_ignored_entries": [
+        "build/output.txt",
+        "debug.log"
+      ],
+      "temp_dir_cleaned": true
+    },
+    "docs_check": {
+      "tips_count": 200,
+      "tip_title": "List ignored files.",
+      "readme_fence_count": 526
+    }
+  },
+  "status": "PASS"
+}
