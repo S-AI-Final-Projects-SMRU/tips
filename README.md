@@ -1189,6 +1189,11 @@ git name-rev --name-only <SHA-1>
 ```sh
 git check-ignore *
 ```
+**Alternatives:**
+```sh
+# Run the automated guide check
+python3 tests/guides/test_list_ignored_files.py
+```
 
 ### Count unpacked number of objects and their disk consumption.
 ```sh
