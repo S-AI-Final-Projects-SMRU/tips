@@ -1116,6 +1116,23 @@ git diff --color-words
 ```sh
 git diff --word-diff=color
 ```
+```sh
+# Comparison: --color-words (--word-diff=color) vs --word-diff=plain
+# | Command | Preconditions | Output markers | Resulting HEAD/index/worktree state |
+# | --- | --- | --- | --- |
+# | git diff --color-words / --word-diff=color | Uncommitted working-tree edit; needs TTY or --color=always | ANSI color codes only (prints no markers at all without --color=always or a TTY) | Unchanged (read-only) |
+# | git diff --word-diff=plain | Uncommitted working-tree edit; works in pipes/non-TTY | Explicit [-deleted-] / {+added+} delimiters | Unchanged (read-only) |
+
+# Short reproducible example:
+TMP_DIR=$(mktemp -d)
+git init -b main "$TMP_DIR/repo" && cd "$TMP_DIR/repo"
+git config user.name "Course Student" && git config user.email "student@example.invalid"
+printf 'alpha\nbeta\n' > notes.txt && git add notes.txt && git commit -m "init"
+printf 'alpha\nbeta gamma\n' > notes.txt
+
+git diff --color-words --color=always   # ANSI color only; no markers if piped without --color=always or a TTY
+git diff --word-diff=plain              # Explicit {+gamma+} delimiters (safe for pipes/logs)
+```
 
 ## Merging and Rebasing
 
