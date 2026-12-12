@@ -1,0 +1,42 @@
+{
+  "task": "R11-T007",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "branch": "main",
+    "topic_branch_at": "B",
+    "author": "Course Student <student@example.invalid>",
+    "commits": {
+      "A": "notes.txt = 'alpha\\n'",
+      "B": "notes.txt += 'beta\\n' (topic)",
+      "C": "todo.txt = 'one\\n'"
+    },
+    "bad_command": "git diff HEAD (before first commit / unborn HEAD)",
+    "repaired_command": "git diff HEAD (after initial commit, with staged +two and unstaged +gamma)"
+  },
+  "expected": {
+    "bad_case_nonzero_exit": true,
+    "repaired_case_exit_zero": true,
+    "shows_both_staged_and_unstaged": true
+  },
+  "actual": {
+    "git_check": {
+      "bad_case_returncode": 128,
+      "bad_case_head_unborn": true,
+      "commit_a": "e73129e1f0cc0bee3553ea1b09be54223323823e",
+      "commit_b": "22463dc73e3be7f051b912937779bffb3f787392",
+      "commit_c": "45ee8cdee70e90a964ad31ab8365049dced42e6a",
+      "repaired_returncode": 0,
+      "repaired_shows_staged_todo": true,
+      "repaired_shows_unstaged_notes": true
+    },
+    "docs_check": {
+      "tips_count": 200,
+      "tip_title": "Show both staged and unstaged changes",
+      "readme_fence_count": 526
+    }
+  },
+  "status": "PASS"
+}

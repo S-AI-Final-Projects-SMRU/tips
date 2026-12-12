@@ -70,6 +70,9 @@
     {
         "title": "Show both staged and unstaged changes",
         "tip": "git diff HEAD",
+        "alternatives": [
+            "# Troubleshooting: git diff HEAD fails on an unborn HEAD (before the first commit)\n# Triggering state: freshly initialized repo on branch main with no commits yet\n# Error category: Unborn HEAD / invalid revision (nonzero exit)\nTMP_DIR=$(mktemp -d)\ngit init -b main \"$TMP_DIR/repo\"\ncd \"$TMP_DIR/repo\"\ngit config user.name \"Course Student\"\ngit config user.email \"student@example.invalid\"\n\nprintf 'alpha\\n' > notes.txt\ngit add notes.txt\ngit diff HEAD   # fails (nonzero exit) because HEAD has no commit yet\n\n# Smallest correction: create the first commit so HEAD resolves (or use git diff --cached before committing)\ngit commit -m \"A: add notes.txt\"\nprintf 'beta\\n' >> notes.txt\ngit add notes.txt && git commit -m \"B: append beta to notes.txt\"\ngit branch topic\nprintf 'one\\n' > todo.txt\ngit add todo.txt && git commit -m \"C: add todo.txt\"\n\n# Repaired case: stage one change and leave another unstaged, then run git diff HEAD\nprintf 'two\\n' >> todo.txt\ngit add todo.txt\nprintf 'gamma\\n' >> notes.txt\ngit diff HEAD   # succeeds (exit 0) and shows both staged (todo.txt) and unstaged (notes.txt) changes"
+        ],
         "category": "Log and History"
     },
     {
