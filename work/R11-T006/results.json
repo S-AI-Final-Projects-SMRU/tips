@@ -23,9 +23,9 @@
   "actual": {
     "comparison_check": {
       "before_color": {
-        "head": "02459d6f0b9e372e529c9a9c68547a8c9338faff",
-        "main": "02459d6f0b9e372e529c9a9c68547a8c9338faff",
-        "topic": "b1479f7e540cf16d811557b554b4df176525787d",
+        "head": "eb1cd033132d3fdced51145b3fbbf1d4167c47df",
+        "main": "eb1cd033132d3fdced51145b3fbbf1d4167c47df",
+        "topic": "d5be9a85e7c3869f27cf01a7c06e6365835e473f",
         "tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
         "index_stage": [
           "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
@@ -34,9 +34,9 @@
         "status_short": " M notes.txt\n"
       },
       "before_plain": {
-        "head": "02459d6f0b9e372e529c9a9c68547a8c9338faff",
-        "main": "02459d6f0b9e372e529c9a9c68547a8c9338faff",
-        "topic": "b1479f7e540cf16d811557b554b4df176525787d",
+        "head": "eb1cd033132d3fdced51145b3fbbf1d4167c47df",
+        "main": "eb1cd033132d3fdced51145b3fbbf1d4167c47df",
+        "topic": "d5be9a85e7c3869f27cf01a7c06e6365835e473f",
         "tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
         "index_stage": [
           "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
@@ -50,7 +50,8 @@
     "docs_check": {
       "tips_count": 200,
       "tip_title": "Show diff with word-level granularity using color",
-      "readme_fence_count": 516
+      "readme_fence_count": 516,
+      "readme_matches_generator": true
     }
   },
   "status": "PASS"

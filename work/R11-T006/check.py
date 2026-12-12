@@ -3,6 +3,8 @@
 
 import json
 import pathlib
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -100,6 +102,52 @@ def run_comparison_check():
         }
 
 
+def generate_readme_text(tips_path):
+    if shutil.which("node"):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = pathlib.Path(tmp)
+            (tmp_path / "tips.json").write_text(tips_path.read_text(encoding="utf-8"), encoding="utf-8")
+            (tmp_path / "build-readme.js").write_text((REPO_ROOT / "build-readme.js").read_text(encoding="utf-8"), encoding="utf-8")
+            subprocess.run(["node", "build-readme.js"], cwd=tmp_path, check=True, capture_output=True, text=True)
+            return (tmp_path / "README.md").read_text(encoding="utf-8")
+
+    tips = json.loads(tips_path.read_text(encoding="utf-8"))
+    header = (
+        "## git-tips\n"
+        "> Collection of `git-tips`, want to add your tips? Checkout [contributing.md](./contributing.md)\n\n"
+        "[English](http://git.io/git-tips) | [中文](https://github.com/521xueweihan/git-tips) | "
+        "[Русский](https://github.com/Imangazaliev/git-tips) | [한국어](https://github.com/mingrammer/git-tips) | "
+        "[Tiếng Việt](https://github.com/hprobotic/git-tips) | [日本語](https://github.com/isotai/git-tips) | "
+        "[नेपाली](https://github.com/amarduwal/git-tips) | [Polski](https://github.com/mbiesiad/tips) | "
+        "[فارسی](https://github.com/javadnikbakht/git-tips)\n\n"
+        "### __Tools:__\n\n"
+        "* [git-tip](https://www.npmjs.com/package/git-tip) - A handy CLI to make optimum use of these tips. "
+        "([Here in Docker container](https://github.com/djoudi5/docker-git-tip))\n\n"
+        "📖 **[Read the interactive GitBook documentation here!](https://git-tips.github.io/tips/)**\n\n"
+        "P.S: All these commands are tested on `git version 2.7.4 (Apple Git-66)`.\n\n"
+    )
+    toc = "## Table of Contents\n\n"
+    content = ""
+    categories = {}
+    for tip in tips:
+        cat = tip.get("category") or "Miscellaneous"
+        categories.setdefault(cat, []).append(tip)
+    for cat in sorted(categories.keys()):
+        toc += f"* [{cat}](#{cat.lower().replace(' ', '-')})\n"
+        content += f"\n## {cat}\n"
+        for tip in categories[cat]:
+            slug = re.sub(r"\s+", "-", re.sub(r"[^\w\- ]+", "", tip["title"].lower()))
+            toc += f"  * [{tip['title']}](#{slug})\n"
+            content += f"\n### {tip['title']}\n"
+            content += f"```sh\n{tip['tip']}\n```\n"
+            if tip.get("alternatives"):
+                content += "**Alternatives:**\n"
+                alts = tip["alternatives"] if isinstance(tip["alternatives"], list) else [tip["alternatives"]]
+                for alt in alts:
+                    content += f"```sh\n{alt}\n```\n"
+    return header + toc + content
+
+
 def verify_docs():
     tips_path = REPO_ROOT / "tips.json"
     readme_path = REPO_ROOT / "README.md"
@@ -116,13 +164,19 @@ def verify_docs():
     assert "### Show diff with word-level granularity using color" in readme
     assert "git diff --color-words" in readme
     assert "git diff --word-diff=plain" in readme
+    assert "--color=always" in readme
+    assert "| Command | Preconditions | Output markers | Resulting HEAD/index/worktree state |" in readme
     fence_count = readme.count("```")
     assert fence_count % 2 == 0, f"Unbalanced Markdown code fences: {fence_count}"
+
+    generated_readme = generate_readme_text(tips_path)
+    assert readme == generated_readme, "README.md does not match build-readme.js output"
 
     return {
         "tips_count": len(tips),
         "tip_title": tip["title"],
         "readme_fence_count": fence_count,
+        "readme_matches_generator": True,
     }
 
 
