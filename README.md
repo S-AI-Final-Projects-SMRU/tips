@@ -832,6 +832,35 @@ git diff --staged
 ```sh
 git diff HEAD
 ```
+**Alternatives:**
+```sh
+# Troubleshooting: git diff HEAD fails on an unborn HEAD (before the first commit)
+# Triggering state: freshly initialized repo on branch main with no commits yet
+# Error category: Unborn HEAD / invalid revision (nonzero exit)
+TMP_DIR=$(mktemp -d)
+git init -b main "$TMP_DIR/repo"
+cd "$TMP_DIR/repo"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+printf 'alpha\n' > notes.txt
+git add notes.txt
+git diff HEAD   # fails (nonzero exit) because HEAD has no commit yet
+
+# Smallest correction: create the first commit so HEAD resolves (or use git diff --cached before committing)
+git commit -m "A: add notes.txt"
+printf 'beta\n' >> notes.txt
+git add notes.txt && git commit -m "B: append beta to notes.txt"
+git branch topic
+printf 'one\n' > todo.txt
+git add todo.txt && git commit -m "C: add todo.txt"
+
+# Repaired case: stage one change and leave another unstaged, then run git diff HEAD
+printf 'two\n' >> todo.txt
+git add todo.txt
+printf 'gamma\n' >> notes.txt
+git diff HEAD   # succeeds (exit 0) and shows both staged (todo.txt) and unstaged (notes.txt) changes
+```
 
 ### What changed since two weeks?
 ```sh
