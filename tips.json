@@ -650,6 +650,9 @@
     {
         "title": "Remove entry in the global config.",
         "tip": "git config --global --unset <entry-name>",
+        "alternatives": [
+            "# Worked exercise (predict -> execute -> verify/explain):\n# Setup: temporary repo on main (commits A, B, C; branch topic at B) and isolated GIT_CONFIG_GLOBAL\nTMP_DIR=$(mktemp -d)\nexport GIT_CONFIG_GLOBAL=\"$TMP_DIR/gitconfig\"\ngit init -b main \"$TMP_DIR/repo\"\ncd \"$TMP_DIR/repo\"\ngit config user.name \"Course Student\"\ngit config user.email \"student@example.invalid\"\n\nprintf 'alpha\\n' > notes.txt && git add notes.txt && git commit -m \"A: create notes.txt\"\nprintf 'beta\\n' >> notes.txt && git add notes.txt && git commit -m \"B: append beta to notes.txt\"\ngit branch topic\nprintf 'one\\n' > todo.txt && git add todo.txt && git commit -m \"C: add todo.txt\"\n\ngit config --global alias.st \"status -sb\"\ngit config --global core.editor \"nano\"\n\n# Prediction before running `git config --global --unset alias.st`:\n# - Refs: `main` stays at commit C and `topic` stays at commit B (no refs change).\n# - Index/Worktree: clean; `notes.txt` and `todo.txt` are untouched.\n# - Global config: only `alias.st` is removed from `$GIT_CONFIG_GLOBAL`; `core.editor` and local repo config remain.\n\n# Execute:\ngit config --global --unset alias.st\n\n# Verify & explain:\ngit config --global --get alias.st || echo \"alias.st unset (exit 1)\"\ngit config --global --get core.editor   # prints nano\ngit status --short                       # empty (worktree & index unchanged)\n# Result: `alias.st` in `$GIT_CONFIG_GLOBAL` is the only changed entry; refs (`main`, `topic`), index, and worktree are unchanged."
+        ],
         "category": "Setup and Config"
     },
     {
