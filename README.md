@@ -1440,6 +1440,39 @@ git config --global rerere.enabled 1
 ```sh
 git config --global --unset <entry-name>
 ```
+**Alternatives:**
+```sh
+# Worked exercise (predict -> execute -> verify/explain):
+# Setup: temporary repo on main (commits A, B, C; branch topic at B) and isolated GIT_CONFIG_GLOBAL
+TMP_DIR=$(mktemp -d)
+export GIT_CONFIG_GLOBAL="$TMP_DIR/gitconfig"
+git init -b main "$TMP_DIR/repo"
+cd "$TMP_DIR/repo"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+printf 'alpha\n' > notes.txt && git add notes.txt && git commit -m "A: create notes.txt"
+printf 'beta\n' >> notes.txt && git add notes.txt && git commit -m "B: append beta to notes.txt"
+git branch topic
+printf 'one\n' > todo.txt && git add todo.txt && git commit -m "C: add todo.txt"
+
+git config --global alias.st "status -sb"
+git config --global core.editor "nano"
+
+# Prediction before running `git config --global --unset alias.st`:
+# - Refs: `main` stays at commit C and `topic` stays at commit B (no refs change).
+# - Index/Worktree: clean; `notes.txt` and `todo.txt` are untouched.
+# - Global config: only `alias.st` is removed from `$GIT_CONFIG_GLOBAL`; `core.editor` and local repo config remain.
+
+# Execute:
+git config --global --unset alias.st
+
+# Verify & explain:
+git config --global --get alias.st || echo "alias.st unset (exit 1)"
+git config --global --get core.editor   # prints nano
+git status --short                       # empty (worktree & index unchanged)
+# Result: `alias.st` in `$GIT_CONFIG_GLOBAL` is the only changed entry; refs (`main`, `topic`), index, and worktree are unchanged.
+```
 
 ### Ignore file mode changes on commits
 ```sh

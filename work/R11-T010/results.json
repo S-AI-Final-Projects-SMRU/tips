@@ -1,0 +1,52 @@
+{
+  "task": "R11-T010",
+  "guide": "Remove entry in the global config.",
+  "anchor": "git config --global --unset <entry-name>",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python3": "Python 3.15.2",
+    "node": "v24.18.0"
+  },
+  "docs_verification": {
+    "tips_json_title": "Remove entry in the global config.",
+    "tips_json_anchor": "git config --global --unset <entry-name>",
+    "readme_toc_link_present": true,
+    "readme_heading_present": true,
+    "readme_worked_exercise_present": true
+  },
+  "state_verification": {
+    "inputs": {
+      "branch": "main",
+      "secondary_branch": "topic",
+      "author_name": "Course Student",
+      "author_email": "student@example.invalid",
+      "global_entries_before": {
+        "alias.st": "status -sb",
+        "core.editor": "nano"
+      },
+      "operation": "git config --global --unset alias.st"
+    },
+    "expected": {
+      "alias_st_present_after": false,
+      "core_editor_after": "nano",
+      "local_user_name_after": "Course Student",
+      "main_unchanged": true,
+      "topic_unchanged": true,
+      "worktree_clean": true,
+      "unset_missing_key_exit_nonzero": true
+    },
+    "actual": {
+      "commit_a": "a4cda1560c8bda09f8682eb9d66f2b8d7fbd704e",
+      "commit_b": "7e389c7e2f348fbd73f22edef1e99080020ddf33",
+      "commit_c": "17ef0bcf8fd0502dc86d45de1ce21c2f383b15c4",
+      "main_after": "17ef0bcf8fd0502dc86d45de1ce21c2f383b15c4",
+      "topic_after": "7e389c7e2f348fbd73f22edef1e99080020ddf33",
+      "alias_st_get_exit_code": 1,
+      "core_editor_after": "nano",
+      "local_user_name_after": "Course Student",
+      "worktree_clean": true,
+      "unset_missing_key_exit_code": 5
+    }
+  },
+  "passed": true
+}
