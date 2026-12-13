@@ -1018,6 +1018,35 @@ git blame -L <start>,<end>
 ```sh
 git var -l | <variable>
 ```
+**Alternatives:**
+```sh
+# Precondition checklist:
+# - Repository state: initialized Git repository (commits A, B, C; branch topic at B)
+# - Current branch: main (checked out and clean, or with any staged changes verified separately)
+# - Staged changes: none required for `git var` (only local config/repo state is inspected)
+# - Required local config: `user.name` and `user.email` set locally so GIT_AUTHOR_IDENT / GIT_COMMITTER_IDENT resolve to the repo author
+# - Note: `|` in `git var -l | <variable>` means "or" (pass `-l` to list all variables, or a single variable name such as `GIT_AUTHOR_IDENT`)
+
+# Minimal setup example (temporary repository; global Git config untouched):
+TMP_DIR=$(mktemp -d)
+git init -b main "$TMP_DIR/repo"
+cd "$TMP_DIR/repo"
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+printf 'alpha\n' > notes.txt
+git add notes.txt && git commit -m "A: create notes.txt"
+printf 'beta\n' >> notes.txt
+git add notes.txt && git commit -m "B: append beta to notes.txt"
+git branch topic
+printf 'one\n' > todo.txt
+git add todo.txt && git commit -m "C: add todo.txt"
+
+# List all Git logical variables and config, or query a single logical variable:
+git var -l
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+```
 
 ### Get the repo name.
 ```sh

@@ -871,6 +871,9 @@
     {
         "title": "Show a Git logical variable.",
         "tip": "git var -l | <variable>",
+        "alternatives": [
+            "# Precondition checklist:\n# - Repository state: initialized Git repository (commits A, B, C; branch topic at B)\n# - Current branch: main (checked out and clean, or with any staged changes verified separately)\n# - Staged changes: none required for `git var` (only local config/repo state is inspected)\n# - Required local config: `user.name` and `user.email` set locally so GIT_AUTHOR_IDENT / GIT_COMMITTER_IDENT resolve to the repo author\n# - Note: `|` in `git var -l | <variable>` means \"or\" (pass `-l` to list all variables, or a single variable name such as `GIT_AUTHOR_IDENT`)\n\n# Minimal setup example (temporary repository; global Git config untouched):\nTMP_DIR=$(mktemp -d)\ngit init -b main \"$TMP_DIR/repo\"\ncd \"$TMP_DIR/repo\"\ngit config user.name \"Course Student\"\ngit config user.email \"student@example.invalid\"\n\nprintf 'alpha\\n' > notes.txt\ngit add notes.txt && git commit -m \"A: create notes.txt\"\nprintf 'beta\\n' >> notes.txt\ngit add notes.txt && git commit -m \"B: append beta to notes.txt\"\ngit branch topic\nprintf 'one\\n' > todo.txt\ngit add todo.txt && git commit -m \"C: add todo.txt\"\n\n# List all Git logical variables and config, or query a single logical variable:\ngit var -l\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT"
+        ],
         "category": "Log and History"
     },
     {
