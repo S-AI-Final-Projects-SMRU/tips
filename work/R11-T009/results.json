@@ -1,0 +1,54 @@
+{
+  "task": "R11-T009",
+  "guide": "Show a Git logical variable.",
+  "anchor": "git var -l | <variable>",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python3": "Python 3.15.2",
+    "node": "v24.18.0"
+  },
+  "docs_verification": {
+    "tips_json_title": "Show a Git logical variable.",
+    "tips_json_anchor": "git var -l | <variable>",
+    "readme_toc_link_present": true,
+    "readme_heading_present": true,
+    "readme_checklist_present": true
+  },
+  "state_verification": {
+    "inputs": {
+      "branch": "main",
+      "secondary_branch": "topic",
+      "author_name": "Course Student",
+      "author_email": "student@example.invalid",
+      "commits": {
+        "A": "notes.txt='alpha\\n'",
+        "B": "notes.txt='alpha\\nbeta\\n' (topic)",
+        "C": "todo.txt='one\\n'"
+      }
+    },
+    "expected": {
+      "current_branch": "main",
+      "working_tree_clean": true,
+      "staged_changes": false,
+      "git_var_l_exit_code": 0,
+      "author_ident_prefix": "Course Student <student@example.invalid>",
+      "unknown_var_exit_nonzero": true
+    },
+    "actual": {
+      "current_branch": "main",
+      "commit_a": "2710caf53a2892f32abe032cb91abc30039f624e",
+      "commit_b": "bbcbb48a00b8d1cc8a6a2329f94538a51277bd4e",
+      "commit_c": "daa3d187071f85252737a8e484e3f997b9c2b7a1",
+      "topic_oid": "bbcbb48a00b8d1cc8a6a2329f94538a51277bd4e",
+      "main_oid": "daa3d187071f85252737a8e484e3f997b9c2b7a1",
+      "working_tree_clean": true,
+      "staged_changes": false,
+      "git_var_l_exit_code": 0,
+      "git_var_l_line_count": 19,
+      "git_author_ident": "Course Student <student@example.invalid> 1797142669 +0530",
+      "git_committer_ident": "Course Student <student@example.invalid> 1797142669 +0530",
+      "unknown_var_exit_code": 129
+    }
+  },
+  "passed": true
+}
